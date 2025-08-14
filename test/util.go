@@ -13,13 +13,6 @@ import (
 )
 
 func Setup(t *testing.T, id string, testDirectory string) error {
-	path, err := GetRepoRoot(t)
-	if err != nil {
-		return err
-	}
-	if err = os.Setenv("REPO_ROOT", path); err != nil {
-		return err
-	}
 	return createTestDirectories(t, testDirectory, id)
 }
 

@@ -8,3 +8,10 @@ The document generation tool looks for files in the following locations by defau
 * **provider/provider.tf** example file for the provider index page
 * **data-sources/`full data source name`/data-source.tf** example file for the named data source page
 * **resources/`full resource name`/resource.tf** example file for the named data source page
+
+## Use cases
+
+The examples in the following location show full working solutions using the provider.
+The idea is to both give context to the resources involved and to give real tested examples of how to use the provider.
+
+* **use-cases/`arbitrary name`/**

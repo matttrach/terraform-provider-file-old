@@ -7,5 +7,9 @@ terraform {
       source  = "matttrach/file"
       version = ">= 0.0.1"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "3.7.2"
+    }
   }
 }
