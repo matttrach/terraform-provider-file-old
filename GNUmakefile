@@ -1,4 +1,4 @@
-default: fmt lint build install generate
+default: fmt lint build install generate test testacc
 
 fmt:
 	gofmt -s -w -e .
@@ -22,7 +22,7 @@ testacc: build
 	export REPO_ROOT="../../../."; \
 	export TF_CLI_CONFIG_FILE="../../../test/.terraformrc"; \
 	pushd ./test; \
-	gotestsum --format=standard-verbose ./... -- -timeout=300m; \
+	gotestsum --format standard-verbose --jsonfile report.json --post-run-command "./summarize.sh" -- ./... -v -p=1 -timeout=300s; \
 	popd;
 
 debug: build
@@ -30,7 +30,7 @@ debug: build
 	export TF_CLI_CONFIG_FILE="../../../test/.terraformrc"; \
 	export TF_LOG=DEBUG; \
 	pushd ./test; \
-	gotestsum --format=standard-verbose ./... -- -timeout=300m; \
+	gotestsum --format standard-verbose --jsonfile report.json --post-run-command "./summarize.sh" -- ./... -v -p=1 -timeout=300s; \
 	popd;
 
 .PHONY: fmt lint build install generate test testacc debug

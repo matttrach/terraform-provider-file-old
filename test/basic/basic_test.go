@@ -12,6 +12,7 @@ import (
 
 func TestBasic(t *testing.T) {
 	t.Parallel()
+
 	id := util.GetId()
 	directory := "basic"
 	repoRoot, err := util.GetRepoRoot(t)
@@ -27,7 +28,6 @@ func TestBasic(t *testing.T) {
 		util.TearDown(t, testDir, &terraform.Options{})
 		t.Fatalf("Error creating test data directories: %s", err)
 	}
-
 	statePath := filepath.Join(testDir, "tfstate")
 	terraformOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
 		TerraformDir: exampleDir,
@@ -37,7 +37,6 @@ func TestBasic(t *testing.T) {
 		},
 		EnvVars: map[string]string{
 			"TF_DATA_DIR":         testDir,
-			"REPO_ROOT":           repoRoot,
 			"TF_IN_AUTOMATION":    "1",
 			"TF_CLI_ARGS_init":    "-no-color",
 			"TF_CLI_ARGS_plan":    "-no-color",
