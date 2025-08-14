@@ -252,7 +252,7 @@ func (r *LocalResource) Read(ctx context.Context, req resource.ReadRequest, resp
 
 		id, err := calculateId(contents, sHmacSecretKey)
 		if err != nil {
-			resp.Diagnostics.AddError("Error creating file: ", "Problem calculating id from hard coded key: "+err.Error())
+			resp.Diagnostics.AddError("Error reading file: ", "Problem calculating id from key: "+err.Error())
 			return
 		}
 		state.Id = types.StringValue(id)
@@ -385,7 +385,23 @@ func (r *LocalResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 
 	name := state.Name.ValueString()
 	directory := state.Directory.ValueString()
+
+	protected := state.Protected.ValueBool()
+	id := state.Id.ValueString()
+	key := state.HmacSecretKey.ValueString()
+	contents := state.Contents.ValueString()
+
 	localFilePath := filepath.Join(directory, name)
+
+	// we need to validate the id before we can delete a protected file
+	if protected {
+		err := validateProtected(protected, id, key, contents)
+		if err != nil {
+			resp.Diagnostics.AddError("Error deleting file: ", err.Error())
+			return
+		}
+	}
+
 	if err := os.Remove(localFilePath); err != nil {
 		tflog.Error(ctx, "Failed to delete file: "+err.Error())
 		return
