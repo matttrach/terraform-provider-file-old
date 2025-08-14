@@ -186,8 +186,8 @@ func (r *LocalResource) Create(ctx context.Context, req resource.CreateRequest, 
 			return
 		}
 		plan.Id = types.StringValue(id)
-    // the file isn't protected so we want the key to be an empty string in state
-    plan.HmacSecretKey = types.StringValue("")
+		// the file isn't protected so we want the key to be an empty string in state
+		plan.HmacSecretKey = types.StringValue("")
 	}
 
 	localFilePath := filepath.Join(directory, name)
@@ -391,9 +391,9 @@ func (r *LocalResource) Delete(ctx context.Context, req resource.DeleteRequest, 
 	protected := state.Protected.ValueBool()
 	id := state.Id.ValueString()
 	key := state.HmacSecretKey.ValueString()
-  if key == "" {
-    key = os.Getenv("TF_FILE_HMAC_SECRET_KEY")
-  }
+	if key == "" {
+		key = os.Getenv("TF_FILE_HMAC_SECRET_KEY")
+	}
 	contents := state.Contents.ValueString()
 
 	localFilePath := filepath.Join(directory, name)
