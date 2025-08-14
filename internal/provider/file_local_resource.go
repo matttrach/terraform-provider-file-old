@@ -468,7 +468,7 @@ func validateProtected(protected bool, id string, hmacSecretKey string, contents
 			return fmt.Errorf(
 				"protected is true and a key and id were provided, but the id provided doesn't match our calculations. " +
 					"Please try recalculating your id using a sha256 bit algorithm with the hmac secret key you provided. " +
-					"Here is a bash line that should be equivalent: `openssl dgst -sha256 -hmac \"$TF_FILE_HMAC_SECRET_KEY\" \"$FILE_PATH\" | awk '{print $2}')`. " +
+					"Here is a bash line that should be equivalent: `openssl dgst -sha256 -hmac \"$TF_FILE_HMAC_SECRET_KEY\" \"$FILE_PATH\" | awk '{print $2}'`. " +
 					"Please make sure your `TF_FILE_HMAC_SECRET_KEY` environment variable is correct if that is how you configured the key",
 			)
 		} // at this point we have an id, key, contents, protected is true, and our calculated id matches what was provided
