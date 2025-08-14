@@ -91,7 +91,6 @@ func TestLocalResourceCreate(t *testing.T) {
 					"contents":        "this is a basic test",
 					"protected":       defaultProtected,
 					"hmac_secret_key": defaultHmacSecretKey, // this should use the hard coded hmac secret key for unprotected files
-					// "fake":            "true",
 				}),
 				// want
 				getCreateResponse(t, map[string]string{
@@ -102,7 +101,6 @@ func TestLocalResourceCreate(t *testing.T) {
 					"contents":        "this is a basic test",
 					"protected":       defaultProtected,
 					"hmac_secret_key": defaultHmacSecretKey,
-					// "fake":            "true",
 				}),
 				filepath.Join(defaultDirectory, "test_basic.tmp"),
 			},
@@ -118,7 +116,6 @@ func TestLocalResourceCreate(t *testing.T) {
 					"contents":        "this is a test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// want
 				getCreateResponse(t, map[string]string{
@@ -129,7 +126,6 @@ func TestLocalResourceCreate(t *testing.T) {
 					"contents":        "this is a test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				filepath.Join(defaultDirectory, "test_protected.tmp"),
 			},
@@ -145,7 +141,6 @@ func TestLocalResourceCreate(t *testing.T) {
 					"contents":        "this is a test",
 					"protected":       "true",
 					"hmac_secret_key": defaultHmacSecretKey, // this relies on TF_FILE_HMAC_SECRET_KEY=thisisasupersecretkey in your environment
-					// "fake":            "true",
 				}),
 				// want
 				getCreateResponse(t, map[string]string{
@@ -156,7 +151,6 @@ func TestLocalResourceCreate(t *testing.T) {
 					"contents":        "this is a test",
 					"protected":       "true",
 					"hmac_secret_key": defaultHmacSecretKey,
-					// "fake":            "true",
 				}),
 				filepath.Join(defaultDirectory, "test_protected.tmp"),
 			},
@@ -206,7 +200,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is an unprotected read test",
 					"protected":       defaultProtected,
 					"hmac_secret_key": defaultHmacSecretKey,
-					// "fake":            "true",
 				}),
 				// want
 				getReadResponse(t, map[string]string{
@@ -217,7 +210,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is an unprotected read test",
 					"protected":       defaultProtected,
 					"hmac_secret_key": defaultHmacSecretKey,
-					// "fake":            "true",
 				}),
 				map[string]string{
 					"mode":     defaultMode,
@@ -238,7 +230,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is a protected read test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// want
 				getReadResponse(t, map[string]string{
@@ -249,7 +240,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is a protected read test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// reality
 				map[string]string{
@@ -271,7 +261,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is a protected read test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// want
 				getReadResponse(t, map[string]string{
@@ -282,7 +271,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is a change in contents in the real file",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// reality
 				map[string]string{
@@ -304,7 +292,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is a protected read test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// want
 				getReadResponse(t, map[string]string{
@@ -315,7 +302,6 @@ func TestLocalResourceRead(t *testing.T) {
 					"contents":        "this is a protected read test",
 					"protected":       "true",
 					"hmac_secret_key": "this-is-a-test-key",
-					// "fake":            "true",
 				}),
 				// reality
 				map[string]string{
@@ -364,7 +350,6 @@ func TestLocalResourceUpdate(t *testing.T) {
 						"contents":        "this is an update test",
 						"protected":       defaultProtected,
 						"hmac_secret_key": defaultHmacSecretKey,
-						// "fake":            "true",
 					},
 					"plan": {
 						"id":              defaultId,
@@ -374,7 +359,6 @@ func TestLocalResourceUpdate(t *testing.T) {
 						"contents":        "this is a basic update test",
 						"protected":       defaultProtected,
 						"hmac_secret_key": defaultHmacSecretKey,
-						// "fake":            "true",
 					},
 				}),
 				// want
@@ -386,7 +370,6 @@ func TestLocalResourceUpdate(t *testing.T) {
 					"contents":        "this is a basic update test",
 					"protected":       defaultProtected,
 					"hmac_secret_key": defaultHmacSecretKey,
-					// "fake":            "true",
 				}),
 				// setup
 				map[string]string{
@@ -447,7 +430,6 @@ func TestLocalResourceDelete(t *testing.T) {
 					"contents":        "this is a delete test",
 					"protected":       defaultProtected,
 					"hmac_secret_key": defaultHmacSecretKey,
-					// "fake":            "true",
 				}),
 				// want
 				getDeleteResponse(),
@@ -704,7 +686,6 @@ func getObjectAttributeTypes() tftypes.Object {
 			"contents":        tftypes.String,
 			"hmac_secret_key": tftypes.String,
 			"protected":       tftypes.Bool,
-			// "fake":            tftypes.Bool,
 		},
 	}
 }

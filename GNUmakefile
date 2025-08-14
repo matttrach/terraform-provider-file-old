@@ -16,7 +16,7 @@ generate:
 	cd tools; go generate ./...
 
 test:
-	go test -v -cover -timeout=120s -parallel=10 ./...
+	gotestsum --format standard-verbose --jsonfile report.json --post-run-command "./test/summarize.sh" -- ./... -v -p=10 -timeout=300s -cover
 
 testacc: build
 	export REPO_ROOT="../../../."; \
