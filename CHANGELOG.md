@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/matttrach/terraform-provider-file/compare/v0.1.1...v0.2.0) (2025-08-14)
+
+
+### Features
+
+* protect a file from change with a password ([#38](https://github.com/matttrach/terraform-provider-file/issues/38)) ([299cda0](https://github.com/matttrach/terraform-provider-file/commit/299cda046dc09c1330b53f4655d78c9f5c169f77))
+
+
+### Bug Fixes
+
+* install test dependency in release test ([#40](https://github.com/matttrach/terraform-provider-file/issues/40)) ([b33f5d4](https://github.com/matttrach/terraform-provider-file/commit/b33f5d43ccb269f69ec6361708d660bc35eb1ab4))
+
 ## [0.1.1](https://github.com/matttrach/terraform-provider-file/compare/v0.1.0...v0.1.1) (2025-08-04)
 
 
